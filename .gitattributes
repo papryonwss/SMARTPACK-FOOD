@@ -14,6 +14,7 @@ gradlew text eol=lf
 
 # Prevent line-ending corruption of binary assets inside GitHub ZIPs
 *.jar binary
+*.apk binary
 *.png binary
 *.jpg binary
 *.jpeg binary
@@ -22,3 +23,4 @@ gradlew text eol=lf
 *.otf binary
 *.keystore binary
 *.jks binary
+*.sha256 text eol=lf

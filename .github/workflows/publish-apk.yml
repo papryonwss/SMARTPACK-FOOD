@@ -1,0 +1,134 @@
+name: Publish Prebuilt Debug APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "apk-distribution/app-debug.apk"
+      - "apk-distribution/app-debug.apk.sha256"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apk-release
+  cancel-in-progress: false
+
+jobs:
+  publish-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate prebuilt APK and SHA-256 checksum
+        id: validate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APK_DIR="apk-distribution"
+          APK_FILE="${APK_DIR}/app-debug.apk"
+          SHA_FILE="${APK_DIR}/app-debug.apk.sha256"
+
+          if [[ ! -f "${APK_FILE}" ]]; then
+            echo "::error::Prebuilt APK not found at ${APK_FILE}."
+            exit 1
+          fi
+
+          if [[ ! -s "${APK_FILE}" ]]; then
+            echo "::error::Prebuilt APK at ${APK_FILE} is empty (0 bytes)."
+            exit 1
+          fi
+
+          if [[ ! -f "${SHA_FILE}" || ! -s "${SHA_FILE}" ]]; then
+            echo "::error::Checksum file not found or empty at ${SHA_FILE}."
+            exit 1
+          fi
+
+          # Verify SHA-256 checksum from inside apk-distribution directory
+          (
+            cd "${APK_DIR}"
+            sha256sum -c "app-debug.apk.sha256"
+          )
+
+          # Verify APK archive integrity
+          unzip -tq "${APK_FILE}"
+
+          APK_SIZE_BYTES="$(wc -c < "${APK_FILE}" | tr -d '[:space:]')"
+          APK_SHA256="$(sha256sum "${APK_FILE}" | awk '{print $1}')"
+
+          echo "apk_size_bytes=${APK_SIZE_BYTES}" >> "${GITHUB_OUTPUT}"
+          echo "apk_sha256=${APK_SHA256}" >> "${GITHUB_OUTPUT}"
+          echo "Validated ${APK_FILE} (${APK_SIZE_BYTES} bytes, SHA-256: ${APK_SHA256})"
+
+      - name: Create GitHub Release and upload APK asset
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_SIZE_BYTES: ${{ steps.validate.outputs.apk_size_bytes }}
+          APK_SHA256: ${{ steps.validate.outputs.apk_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TAG="debug-apk-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          RELEASE_TITLE="SMARTPACK FOOD Debug APK (${TAG})"
+          DIRECT_URL="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/app-debug.apk"
+
+          NOTES="$(printf '%s\n' \
+            'Prebuilt Android debug APK compiled in Google AI Studio.' \
+            '' \
+            '- **Application:** SMARTPACK FOOD' \
+            '- **Application ID:** `com.aistudio.smartpackfood.kqxmtv`' \
+            "- **APK Size:** ${APK_SIZE_BYTES} bytes" \
+            "- **SHA-256:** \`${APK_SHA256}\`" \
+            '- **Type:** Debug APK (for testing/direct installation on compatible Android 7.0+ devices; not a Play Store production build)' \
+            '' \
+            "Direct download: ${DIRECT_URL}")"
+
+          gh release create "${TAG}" \
+            "apk-distribution/app-debug.apk#app-debug.apk" \
+            --title "${RELEASE_TITLE}" \
+            --notes "${NOTES}" \
+            --latest
+
+          RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "release_url=${RELEASE_URL}" >> "${GITHUB_OUTPUT}"
+          echo "direct_url=${DIRECT_URL}" >> "${GITHUB_OUTPUT}"
+
+      - name: Write job summary
+        if: always()
+        env:
+          VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
+          RELEASE_OUTCOME: ${{ steps.release.outcome }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_URL: ${{ steps.release.outputs.release_url }}
+          DIRECT_URL: ${{ steps.release.outputs.direct_url }}
+          APK_SIZE_BYTES: ${{ steps.validate.outputs.apk_size_bytes }}
+          APK_SHA256: ${{ steps.validate.outputs.apk_sha256 }}
+        shell: bash
+        run: |
+          {
+            echo "## SMARTPACK FOOD — APK Release Summary"
+            echo ""
+            if [[ "${VALIDATE_OUTCOME}" == "success" && "${RELEASE_OUTCOME}" == "success" ]]; then
+              echo "- **Status:** SUCCESSFUL"
+            else
+              echo "- **Status:** FAILED"
+              echo "- **Validation Step:** ${VALIDATE_OUTCOME}"
+              echo "- **Release Step:** ${RELEASE_OUTCOME}"
+            fi
+            echo "- **Application:** SMARTPACK FOOD"
+            echo "- **Application ID:** \`com.aistudio.smartpackfood.kqxmtv\`"
+            echo "- **Release Tag:** \`${RELEASE_TAG:-N/A}\`"
+            echo "- **APK Size:** ${APK_SIZE_BYTES:-N/A} bytes"
+            echo "- **SHA-256:** \`${APK_SHA256:-N/A}\`"
+            echo "- **Release Page:** ${RELEASE_URL:-N/A}"
+            echo "- **Direct Download URL:** ${DIRECT_URL:-N/A}"
+          } >> "${GITHUB_STEP_SUMMARY}"
