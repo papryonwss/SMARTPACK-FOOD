@@ -1,7 +1,7 @@
 # SMARTPACK FOOD (Versi 1.0 Lite)
 
 **Smart Packaging, Smarter Food Monitoring**  
-Aplikasi Android berbasis **Kotlin + Jetpack Compose + Material Design 3** Untuk pemantauan kesegaran produk pangan, analisis indikator warna kemasan (RGB, HEX, HSV, CIELAB, ΔE*ab), prediksi umur simpan, laporan PDF A4, dan integrasi **ChatGPT tanpa API Key** Pengembang Aplikasi : **1. Dr. Nurhayati, S.TP., MP. 2. Syirril Ihromi, SP., MP. 3. Pangeran Apriyono Subirto, S.TP.** 
+Aplikasi Android Berbasis **Kotlin + Jetpack Compose + Material Design 3** Untuk pemantauan Kesegaran Produk Pangan, Analisis Indikator Warna Kemasan (RGB, HEX, HSV, CIELAB, ΔE*ab), Prediksi Umur Simpan, Laporan PDF A4, dan Integrasi **ChatGPT tanpa API Key** Pengembang Aplikasi : **1. Dr. Nurhayati, S.TP., MP. 2. Syirril Ihromi, SP., MP. 3. Pangeran Apriyono Subirto, S.TP.** Copyright © 2027
 
 ---
 
