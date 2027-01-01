@@ -245,6 +245,34 @@ class SmartPackViewModel(application: Application) : AndroidViewModel(applicatio
         _colorResult.value = null
     }
 
+    fun loadSampleKeripikPisang() {
+        viewModelScope.launch {
+            val bmp = withContext(Dispatchers.IO) {
+                com.example.domain.SampleGalleryHelper.loadSampleKeripikPisang(getApplication())
+            }
+            if (bmp != null) {
+                if (_draft.value.productName.isBlank()) {
+                    _draft.value = _draft.value.copy(
+                        productName = "Keripik Pisang",
+                        productCode = _draft.value.productCode.ifBlank { "KRP-001" },
+                        productCategory = "Produk pangan kering",
+                        packagingType = "Standing Pouch Kraft",
+                        indicatorType = "Colorimetric Indicator"
+                    )
+                }
+                _capturedBitmap.value = bmp
+                _roi.value = NormalizedRoi()
+                val path = withContext(Dispatchers.IO) {
+                    ColorMathEngine.saveScanBitmap(getApplication(), bmp)
+                }
+                _capturedImagePath.value = path
+                emitMessage("Foto contoh Keripik Pisang dimuat. Atur kotak ROI lalu tekan Analisis.")
+            } else {
+                emitMessage("Gagal memuat foto contoh Keripik Pisang.")
+            }
+        }
+    }
+
     fun updateRoi(newRoi: NormalizedRoi) {
         _roi.value = newRoi
     }

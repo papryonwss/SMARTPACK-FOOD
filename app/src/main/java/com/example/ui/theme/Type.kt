@@ -70,58 +70,58 @@ val AppTypography = Typography(
     ),
     titleSmall = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontStyle = FontStyle.Normal,
-        fontSize = 14.sp,
+        fontSize = 15.sp,
         lineHeight = 20.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.Normal,
         fontStyle = FontStyle.Normal,
-        fontSize = 15.sp,
+        fontSize = 15.5.sp,
         lineHeight = 22.sp
     ),
     bodyMedium = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.Normal,
         fontStyle = FontStyle.Normal,
-        fontSize = 13.5.sp,
+        fontSize = 14.sp,
         lineHeight = 20.sp
     ),
     bodySmall = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.Medium,
         fontStyle = FontStyle.Normal,
-        fontSize = 12.sp,
-        lineHeight = 16.sp
+        fontSize = 12.5.sp,
+        lineHeight = 17.5.sp
     ),
     labelLarge = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontStyle = FontStyle.Normal,
-        fontSize = 14.sp,
+        fontSize = 14.5.sp,
         lineHeight = 20.sp
     ),
     labelMedium = TextStyle(
         fontFamily = PlusJakartaSans,
         fontWeight = FontWeight.SemiBold,
         fontStyle = FontStyle.Normal,
-        fontSize = 12.sp,
+        fontSize = 12.5.sp,
         lineHeight = 16.sp
     ),
     labelSmall = TextStyle(
         fontFamily = PlusJakartaSans,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.SemiBold,
         fontStyle = FontStyle.Normal,
-        fontSize = 11.sp,
+        fontSize = 11.5.sp,
         lineHeight = 14.sp
     )
 )
 
 val MonoTextStyle = TextStyle(
     fontFamily = JetBrainsMono,
-    fontWeight = FontWeight.Medium,
+    fontWeight = FontWeight.SemiBold,
     fontStyle = FontStyle.Normal,
     fontSize = 13.sp,
     lineHeight = 18.sp,

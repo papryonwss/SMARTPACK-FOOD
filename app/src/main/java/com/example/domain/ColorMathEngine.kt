@@ -249,7 +249,7 @@ object ColorMathEngine {
     /**
      * Loads a downscaled, upright-rotated Bitmap from a content Uri safely.
      */
-    fun loadBitmapFromUri(context: Context, uri: Uri, maxDim: Int = 1400): Bitmap? {
+    fun loadBitmapFromUri(context: Context, uri: Uri, maxDim: Int = 1800): Bitmap? {
         return try {
             val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(uri)?.use {
@@ -287,7 +287,7 @@ object ColorMathEngine {
         }
     }
 
-    fun loadBitmapFromPath(path: String?, maxDim: Int = 1000): Bitmap? {
+    fun loadBitmapFromPath(path: String?, maxDim: Int = 1400): Bitmap? {
         if (path.isNullOrBlank()) return null
         val file = File(path)
         if (!file.exists()) return null
@@ -311,7 +311,7 @@ object ColorMathEngine {
             val dir = File(context.filesDir, "scans").apply { mkdirs() }
             val file = File(dir, "scan_${System.currentTimeMillis()}.jpg")
             FileOutputStream(file).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
             }
             file.absolutePath
         } catch (_: Exception) {

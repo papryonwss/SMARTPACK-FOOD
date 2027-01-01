@@ -122,10 +122,11 @@ fun ColorAnalysisResultScreen(
                                 bitmap = photoBmp.asImageBitmap(),
                                 contentDescription = "Foto indikator kemasan",
                                 contentScale = ContentScale.Crop,
+                                filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
                                 modifier = Modifier
                                     .size(92.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+                                    .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
                             )
                         }
                         ColorSwatchBox(

@@ -81,6 +81,12 @@ private fun SmartPackAppRoot(vm: SmartPackViewModel) {
     val parsedChatGpt by vm.parsedChatGpt.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            com.example.domain.SampleGalleryHelper.seedSampleProductToGallery(context)
+        }
+    }
+
+    LaunchedEffect(Unit) {
         vm.toastEvent.collectLatest { msg ->
             snackbarHostState.showSnackbar(msg)
         }
@@ -212,6 +218,7 @@ private fun SmartPackAppRoot(vm: SmartPackViewModel) {
                         onGalleryUriSelected = vm::loadImageFromGallery,
                         onRetake = vm::clearCapturedImage,
                         onRoiChanged = vm::updateRoi,
+                        onUseSampleProduct = vm::loadSampleKeripikPisang,
                         onAnalyze = {
                             vm.analyzeCurrentIndicator {
                                 navController.navigate("color_result")
