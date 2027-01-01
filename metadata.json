@@ -1,0 +1,6 @@
+{
+  "name": "SMARTPACK FOOD",
+  "description": "Smart Food Packaging and Freshness Monitoring System — analisis indikator warna kemasan, pemantauan kesegaran, prediksi umur simpan, laporan PDF, dan integrasi ChatGPT tanpa API Key.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
